@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestor de Contas - Protótipo</title>
+  <!-- Link para a folha de estilos externa -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">GC</div>
+        <div>
+          <h1>Gestor de Contas</h1>
+          <p class="lead">Protótipo micro-SaaS — registre contas, marque como pagas e acompanhe o saldo mensal.</p>
+        </div>
+      </div>
+      <div class="right">
+        <button id="btn-sample" class="btn btn-ghost">Carregar exemplo</button>
+        <button id="btn-export" class="btn btn-ghost">Exportar CSV</button>
+        <button id="btn-clear" class="btn btn-ghost">Limpar dados</button>
+      </div>
+    </header>
+
+    <!-- CONTROLES SUPERIORES -->
+    <section class="top-controls">
+      <div class="card" style="min-width:300px;">
+        <label>Mês (filtrar)</label>
+        <input type="month" id="filter-month" />
+      </div>
+
+      <div class="card" style="min-width:260px;">
+        <label>Saldo mensal inicial (R$)</label>
+        <input type="number" id="initial-balance" step="0.01" placeholder="Ex: 2000.00" />
+      </div>
+
+      <div class="card" style="min-width:220px;">
+        <label>Filtro de status</label>
+        <select id="filter-status">
+          <option value="all">Todos</option>
+          <option value="paid">Pagos</option>
+          <option value="unpaid">Não pagos</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- FORMULARIO -->
+    <section style="margin-top:14px;">
+      <div class="card">
+        <form id="form-add" class="grid cols-3" onsubmit="return false;">
+          <div>
+            <label>Descrição</label>
+            <input id="input-title" type="text" placeholder="Ex: Conta de água - CASAN" required />
+          </div>
+          <div>
+            <label>Categoria (livre)</label>
+            <input id="input-category" type="text" placeholder="Ex: Água, Luz, Internet, Cartão..." />
+          </div>
+          <div>
+            <label>Valor (R$)</label>
+            <input id="input-amount" type="number" step="0.01" placeholder="Ex: 123.45" required />
+          </div>
+          <div>
+            <label>Data de vencimento</label>
+            <input id="input-due" type="date" required />
+          </div>
+          <div>
+            <label>Pago?</label>
+            <select id="input-paid">
+              <option value="no">Não</option>
+              <option value="yes">Sim</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:end;justify-content:flex-end;">
+            <button id="btn-add" class="btn btn-primary">Adicionar conta</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SUMÁRIO -->
+    <section style="margin-top:16px;">
+      <div class="card totals">
+        <div class="small-card">
+          <div class="muted small">Total do mês</div>
+          <div style="font-size:20px;font-weight:700" id="total-month">R$ 0,00</div>
+        </div>
+        <div class="small-card">
+          <div class="muted small">Total pago</div>
+          <div style="font-size:20px;font-weight:700;color:var(--success)" id="total-paid">R$ 0,00</div>
+        </div>
+        <div class="small-card">
+          <div class="muted small">Total não pago</div>
+          <div style="font-size:20px;font-weight:700;color:var(--danger)" id="total-unpaid">R$ 0,00</div>
+        </div>
+        <div class="small-card">
+          <div class="muted small">Saldo inicial</div>
+          <div style="font-size:20px;font-weight:700" id="show-initial">R$ 0,00</div>
+        </div>
+        <div class="small-card">
+          <div class="muted small">Saldo restante</div>
+          <div style="font-size:20px;font-weight:700" id="balance-remaining">R$ 0,00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA -->
+    <section style="margin-top:16px;">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div><strong>Lançamentos</strong> <span class="tiny" id="count-items"></span></div>
+          <div class="muted tiny">Clique em "Marcar pago" para registrar pagamento.</div>
+        </div>
+        <div style="overflow:auto;">
+          <table id="table-items">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Vencimento</th>
+                <th>Valor (R$)</th>
+                <th>Status</th>
+                <th class="text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:14px;text-align:center;color:var(--muted);font-size:13px">Dados salvos localmente no seu navegador (localStorage). Para sincronizar entre dispositivos, podemos adicionar backend depois.</footer>
+  </div>
+
+  <!-- Link para o script externo -->
+  <script src="app.js"></script>
+</body>
+</html>
